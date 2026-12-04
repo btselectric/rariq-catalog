@@ -1,0 +1,2 @@
+window.RQ_T=window.RQ_T||{};
+window.RQ_T["qv"]={"qvatteino":[784092,1,1,1,1,1,1],"qv":[971684],"qvintvs":[1209488],"qvarto":[1244643,24,151323],"qvinto":[1244674,121658,29715],"qvrrto":[1244750],"qventvvicvr":[1323787],"qvventovvici":[1323806],"qventovvicv":[1323807],"qventovvici":[1323808],"qventvvvicvs":[1323827],"qventovici":[1323836],"qventvvicvs":[1323840],"qvabtos":[1392794],"qvintin":[1422558,10],"qvitnnni":[1422563],"qvnitin":[1422565],"qvintini":[1422566,7],"qvhhht":[1422567],"qvintiii":[1422569],"qvitnni":[1422574]};
