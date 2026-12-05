@@ -62,7 +62,7 @@ main{flex:1;padding:30px 0 54px}
 }
 .result:hover{border-color:var(--gold);text-decoration:none}
 .result .rt{font-weight:700}
-.result .rm{color:var(--muted);font-size:13.5px}
+.result .rm{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
 .noresult{color:var(--muted);padding:10px 2px}
 
 /* ── stats & cards ───────────────────────────── */

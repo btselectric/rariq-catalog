@@ -84,7 +84,9 @@
      its own shard), whose object keys are the token dictionary for
      that prefix and whose values are delta-encoded posting lists of
      entry ids. Entries live once in search/e-<bucket>.js as
-     [hashPrefix, seriesIndex, shortTitle, year]; the series table in
+     [hashPrefix, seriesIndex, shortTitle, year, distinguisher]
+     (refresh #22 added the distinguisher — the field(s) that tell an
+     issue from its siblings, rendered as a sub-line on the card); the series table in
      search/sr-<bucket>.js rebuilds the full title. A query token
      prefix-expands against the dictionary, postings are unioned per
      token and intersected across tokens (AND semantics). */
@@ -182,7 +184,8 @@
               var srec = (window.RQ_SR || {})[sb][e[1] - sb * BUCKET];
               var title = e[2] + ' — ' + srec[1] + ' (' + fmtYear(e[3]) + ')';
               return '<a class="result" href="' + BASE + 'issue.html?k=' + encodeURIComponent(srec[0]) +
-                '&id=' + encodeURIComponent(e[0]) + '"><span class="rt">' + esc(title) + '</span></a>';
+                '&id=' + encodeURIComponent(e[0]) + '"><span class="rt">' + esc(title) + '</span>' +
+                (e[4] ? '<span class="rm">' + esc(e[4]) + '</span>' : '') + '</a>';
             }).join('');
             if (total > 60) html += '<div class="noresult">Showing first 60 of ' + total + ' matches — add more words to narrow it down.</div>';
             out.innerHTML = html;
@@ -276,7 +279,11 @@
      flag, asOf, src, g:{grade:count}} (PMG Population Report facts),
      26 typeClass (the source's own class for the piece) */
   function issueTitle(s, it) {
+    /* Refresh #22: the mint mark rides in the title when the issue
+       carries one — issue-page H1/title parity with the search-card
+       distinguishers (e.g. "1 Dollar · D — Morgan Dollar (1891)"). */
     return (it[17] || it[0]) + (it[18] ? ' · ' + it[18] : '') +
+      (it[2] ? ' · ' + it[2] : '') +
       ' — ' + (s.seriesDisplay || s.series) + ' (' + fmtYear(it[1]) + ')';
   }
 
@@ -404,14 +411,20 @@
     }).join('') + '</div>';
   }
   function cardValues(group, k) {
-    var anyValue = false;
+    /* Refresh #22 (label-diagnosis §6b): labels are PER ROW. The old
+       blanket footer printed the estimate label under every card with
+       any value — including FMV-only cards. Now FMV rows keep their
+       inline "RariQ Fair Market Value", estimate rows carry a per-row
+       "RariQ market estimate" tag, and the full estimate footnote is
+       emitted only when the card contains at least one estimate row. */
+    var hasFmv = false, hasEstimate = false, hasStdEstimate = false, hasT4Estimate = false;
     var rows = sortIssues(group).map(function (it) {
       var label = it[10] ? fmtRange(it[10]) : fmtYear(it[1]);
       if (it[2]) label += ' · ' + it[2];
       var head = '<a class="cv-y" href="' + BASE + 'issue.html?k=' + encodeURIComponent(k) +
         '&id=' + encodeURIComponent(it[12]) + '">' + esc(label) + '</a>';
       if (it[16]) {
-        anyValue = true;
+        hasFmv = true;
         var fg = it[16][0];
         /* FMV ships as a single headline entry only. */
         var hg = fg[0];
@@ -420,16 +433,26 @@
           '</b> <span class="cv-conf">RariQ Fair Market Value</span></span></div>';
       }
       if (it[14]) {
-        anyValue = true;
+        hasEstimate = true;
+        /* Refresh #22: a T4 melt-floor row (slot 14 6th element) gets
+           its own per-row tag; standard estimate rows keep theirs. */
+        var isT4 = !!it[14][5];
+        if (isT4) hasT4Estimate = true; else hasStdEstimate = true;
         var conf = it[14][2] ? it[14][2].charAt(0).toUpperCase() + it[14][2].slice(1) : '';
         return '<div class="cv-row">' + head + '<span class="cv-vals"><b>' +
           moneyRange(it[14][0], it[14][1]) + '</b>' +
+          ' <span class="cv-conf">' + esc(isT4 ? 'RariQ estimate — T4 melt floor' : 'RariQ market estimate') + '</span>' +
           (conf ? ' <span class="cv-conf">' + esc(conf) + '</span>' : '') + '</span></div>';
       }
       return '<div class="cv-row">' + head + '<span class="cv-none">No value published yet</span></div>';
     }).join('');
+    /* Refresh #22: the footnote lists each DISTINCT estimate label
+       present among the card's estimate rows, each once. */
+    var footLabels = [];
+    if (hasStdEstimate) footLabels.push(ESTIMATE_LABEL);
+    if (hasT4Estimate) footLabels.push(T4_LABEL);
     return '<div class="tc-values"><div class="tc-vtitle">Values in USD</div>' + rows +
-      (anyValue ? '<div class="tc-vfoot">' + esc(ESTIMATE_LABEL) + '.</div>' : '') +
+      (hasEstimate ? '<div class="tc-vfoot">' + footLabels.map(function (l) { return esc(l) + '.'; }).join(' ') + '</div>' : '') +
       '</div>';
   }
   function typeCard(name, group, k) {
@@ -511,7 +534,7 @@
     var k = new URLSearchParams(location.search).get('k');
     loadSeries(k).then(function (s) {
       if (!s) { host.innerHTML = '<p class="noresult">Series not found.</p>'; return; }
-      document.title = (s.seriesDisplay || s.series) + ' · ' + s.country + ' — RariQ Catalog';
+      document.title = (s.seriesDisplay || s.series) + ' values & catalog · ' + s.country + ' | RariQ';
       var groups = new Map();
       s.issues.forEach(function (it) {
         var name = (it[17] || it[0]) + (it[18] || it[3] ? ' — ' + (it[18] || it[3]) : '');
@@ -608,6 +631,9 @@
     norges: 'Norges Bank', boc: 'Bank of Canada', rba: 'Reserve Bank of Australia'
   };
   var ESTIMATE_LABEL = 'RariQ market estimate — from public listings & guides; not a RariQ Fair Market Value';
+  /* Refresh #22: T4 melt-floor estimate rows (slot 14, 6th element)
+     carry their own verbatim label, shown instead of ESTIMATE_LABEL. */
+  var T4_LABEL = 'RariQ estimate — T4 melt floor (per-issue published spec)';
   function meltInfo(it) {
     var sym = SPOT_BY_METAL[it[4] || ''];
     var oz = parseWeightOz(it[5], it[7]);
@@ -659,7 +685,7 @@
          (slot 19 is always null) and are never rendered. */
       return '<div class="panel"><h2>RariQ Price Guide</h2>' +
         '<div class="melt-big">' + range + '</div>' +
-        '<div class="melt-detail"><b>' + esc(ESTIMATE_LABEL) + '.</b>' +
+        '<div class="melt-detail"><b>' + esc(est[5] || ESTIMATE_LABEL) + '.</b>' +
         (conf ? ' Confidence: ' + esc(conf) + '.' : '') + '</div>' +
         (est[4] ? '<div class="melt-detail">' + esc(est[4]) + '</div>' : '') +
         (est[3] ? '' : meltFoot) + '</div>';
@@ -717,6 +743,37 @@
       '<div class="melt-detail">Source: ' + esc(p.src || 'PMG Population Report') +
       (p.asOf ? ' · as of ' + esc(p.asOf) : '') + '. Population counts are facts about graded examples, not a value.</div></div>';
   }
+  /* Refresh #22: ItemPage/Product structured data for the issue
+     being rendered, built from the tuple. The node is replaced on
+     every render (id rq-jsonld) — never duplicated. */
+  function injectIssueJsonLd(s, it, title) {
+    var old = document.getElementById('rq-jsonld');
+    if (old) old.remove();
+    var hv = null;
+    if (it[16]) hv = it[16][0][0][1];
+    else if (it[14]) hv = it[14][0];
+    var product = {
+      '@type': 'Product',
+      name: title,
+      category: KIND_LABEL[s.kind] || s.kind,
+      countryOfOrigin: s.country
+    };
+    if (typeof it[1] === 'number' && it[1] > 0) product.productionDate = String(it[1]);
+    if (it[4]) product.material = it[4];
+    if (typeof hv === 'number') {
+      product.offers = { '@type': 'Offer', priceCurrency: 'USD', price: hv };
+    }
+    var el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.id = 'rq-jsonld';
+    el.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ItemPage',
+      name: title,
+      mainEntity: product
+    });
+    document.head.appendChild(el);
+  }
   function renderIssue() {
     var host = document.getElementById('issue-view');
     if (!host) return;
@@ -731,6 +788,7 @@
       if (!it) { host.innerHTML = '<p class="noresult">Catalog entry not found.</p>'; return; }
       var title = issueTitle(s, it);
       document.title = title + ' — RariQ Catalog';
+      injectIssueJsonLd(s, it, title);
       var spec = [];
       function row(label, val) { if (val !== null && val !== undefined && val !== '') spec.push('<tr><th>' + esc(label) + '</th><td>' + esc(val) + '</td></tr>'); }
       row('Country', s.country);
