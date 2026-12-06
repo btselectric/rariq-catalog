@@ -449,7 +449,7 @@
     /* Refresh #22: the footnote lists each DISTINCT estimate label
        present among the card's estimate rows, each once. */
     var footLabels = [];
-    if (hasStdEstimate) footLabels.push(ESTIMATE_LABEL);
+    if (hasStdEstimate) footLabels.push(ESTIMATE_LABEL_SHORT);
     if (hasT4Estimate) footLabels.push(T4_LABEL);
     return '<div class="tc-values"><div class="tc-vtitle">Values in USD</div>' + rows +
       (hasEstimate ? '<div class="tc-vfoot">' + footLabels.map(function (l) { return esc(l) + '.'; }).join(' ') + '</div>' : '') +
@@ -630,9 +630,12 @@
     mof: 'Japan Ministry of Finance (published specifications)', denmark: 'Danmarks Nationalbank',
     norges: 'Norges Bank', boc: 'Bank of Canada', rba: 'Reserve Bank of Australia'
   };
-  var ESTIMATE_LABEL = 'RariQ market estimate — from public listings & guides; not a RariQ Fair Market Value';
+  /* Refresh #23 (SPEC_NOTES item 1, Brendon's Dec 4, 2026 call): the
+     long estimate sentence no longer renders anywhere. Estimates are
+     labeled with the short label here plus the Terms statement. */
+  var ESTIMATE_LABEL_SHORT = 'RariQ market estimate';
   /* Refresh #22: T4 melt-floor estimate rows (slot 14, 6th element)
-     carry their own verbatim label, shown instead of ESTIMATE_LABEL. */
+     carry their own verbatim label, shown instead of the short label. */
   var T4_LABEL = 'RariQ estimate — T4 melt floor (per-issue published spec)';
   function meltInfo(it) {
     var sym = SPOT_BY_METAL[it[4] || ''];
@@ -681,13 +684,23 @@
     if (est) {
       var range = est[0] === est[1] ? money(est[0]) : money(est[0]) + ' – ' + money(est[1]);
       var conf = est[2] ? est[2].charAt(0).toUpperCase() + est[2].slice(1) : '';
-      /* No estimate grade block: per-grade values are not shipped
-         (slot 19 is always null) and are never rendered. */
+      /* Refresh #23 (SPEC_NOTES item 2): when the issue carries the
+         grid repair's per-grade value set (slot 19), render it as the
+         familiar grade grid in the RariQ look — grades alongside
+         values, only the cells the repair valued. */
+      var grid = '';
+      if (it[19] && it[19].length) {
+        grid = '<div class="grade-block"><div class="grade-title">Values by grade</div>' +
+          it[19].map(function (c) {
+            return '<div class="grade-row"><span>' + esc(c[0]) + '</span><b>' + money(c[1]) + '</b></div>';
+          }).join('') + '</div>';
+      }
       return '<div class="panel"><h2>RariQ Price Guide</h2>' +
         '<div class="melt-big">' + range + '</div>' +
-        '<div class="melt-detail"><b>' + esc(est[5] || ESTIMATE_LABEL) + '.</b>' +
+        '<div class="melt-detail"><b>' + esc(est[5] || ESTIMATE_LABEL_SHORT) + '.</b>' +
         (conf ? ' Confidence: ' + esc(conf) + '.' : '') + '</div>' +
         (est[4] ? '<div class="melt-detail">' + esc(est[4]) + '</div>' : '') +
+        grid +
         (est[3] ? '' : meltFoot) + '</div>';
     }
     return '<div class="panel"><h2>RariQ Price Guide</h2>' +
