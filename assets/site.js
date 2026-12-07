@@ -377,8 +377,19 @@
       return ya - yb || ((a[17] || a[0]) < (b[17] || b[0]) ? -1 : 1);
     });
   }
-  function moneyRange(lo, hi) {
-    return lo === hi ? money(lo) : money(lo) + ' – ' + money(hi);
+  /* Refresh #23 FULL (Brendon, Dec 7, 2026): RariQ's promise is a
+     VALUE a collector can trust, never a range as the headline.
+     moneyHeadline returns the single headline for an estimate row:
+     the row's own figure when it is single (low == high); otherwise,
+     when the row carries the repair grid, the grid's first cell with
+     its grade (a grid-derived single value); otherwise null — a
+     genuine spread with no grid gets NO numeric headline, and the
+     spread may appear only in detail text (see pricePanel). */
+  function moneyHeadline(est, grid) {
+    if (!est) return null;
+    if (est[0] === est[1]) return { text: money(est[0]), grade: null };
+    if (grid && grid.length) return { text: money(grid[0][1]), grade: grid[0][0] };
+    return null;
   }
   function cardPhotos(group) {
     var cands = [];
@@ -439,9 +450,10 @@
         var isT4 = !!it[14][5];
         if (isT4) hasT4Estimate = true; else hasStdEstimate = true;
         var conf = it[14][2] ? it[14][2].charAt(0).toUpperCase() + it[14][2].slice(1) : '';
-        return '<div class="cv-row">' + head + '<span class="cv-vals"><b>' +
-          moneyRange(it[14][0], it[14][1]) + '</b>' +
-          ' <span class="cv-conf">' + esc(isT4 ? 'RariQ estimate — T4 melt floor' : 'RariQ market estimate') + '</span>' +
+        var head = moneyHeadline(it[14], it[19]);
+        return '<div class="cv-row">' + head + '<span class="cv-vals">' +
+          (head ? (head.grade ? '<span class="cv-g">' + esc(head.grade) + '</span> ' : '') + '<b>' + head.text + '</b> ' : '') +
+          '<span class="cv-conf">' + esc(isT4 ? 'RariQ estimate — T4 melt floor' : 'RariQ market estimate') + '</span>' +
           (conf ? ' <span class="cv-conf">' + esc(conf) + '</span>' : '') + '</span></div>';
       }
       return '<div class="cv-row">' + head + '<span class="cv-none">No value published yet</span></div>';
@@ -682,7 +694,6 @@
     }
     var est = it[14];
     if (est) {
-      var range = est[0] === est[1] ? money(est[0]) : money(est[0]) + ' – ' + money(est[1]);
       var conf = est[2] ? est[2].charAt(0).toUpperCase() + est[2].slice(1) : '';
       /* Refresh #23 (SPEC_NOTES item 2): when the issue carries the
          grid repair's per-grade value set (slot 19), render it as the
@@ -695,12 +706,31 @@
             return '<div class="grade-row"><span>' + esc(c[0]) + '</span><b>' + money(c[1]) + '</b></div>';
           }).join('') + '</div>';
       }
+      /* Refresh #23 FULL (Brendon, Dec 7, 2026): the Price Guide
+         headline is a single trusted value, never a range. Single
+         figure (low == high) → that figure leads. A spread with a
+         grid → the grid is the price presentation and leads; no
+         range banner. A genuine spread with no grid → no numeric
+         headline at all; the spread appears only in this detail
+         line, never as the headline claim. */
+      var head = moneyHeadline(est, it[19]);
+      var headHtml = '';
+      if (head && !head.grade) headHtml = '<div class="melt-big">' + head.text + '</div>';
+      var labelHtml = '<div class="melt-detail"><b>' + esc(est[5] || ESTIMATE_LABEL_SHORT) + '.</b>' +
+        (conf ? ' Confidence: ' + esc(conf) + '.' : '') + '</div>';
+      var spreadHtml = '';
+      if (!head) {
+        spreadHtml = '<div class="melt-detail">Estimate range: ' + money(est[0]) + ' – ' + money(est[1]) + '.</div>';
+      }
+      var basisHtml = est[4] ? '<div class="melt-detail">' + esc(est[4]) + '</div>' : '';
+      if (head && head.grade) {
+        /* grid leads the price presentation */
+        return '<div class="panel"><h2>RariQ Price Guide</h2>' +
+          labelHtml + grid + basisHtml +
+          (est[3] ? '' : meltFoot) + '</div>';
+      }
       return '<div class="panel"><h2>RariQ Price Guide</h2>' +
-        '<div class="melt-big">' + range + '</div>' +
-        '<div class="melt-detail"><b>' + esc(est[5] || ESTIMATE_LABEL_SHORT) + '.</b>' +
-        (conf ? ' Confidence: ' + esc(conf) + '.' : '') + '</div>' +
-        (est[4] ? '<div class="melt-detail">' + esc(est[4]) + '</div>' : '') +
-        grid +
+        headHtml + labelHtml + spreadHtml + basisHtml + grid +
         (est[3] ? '' : meltFoot) + '</div>';
     }
     return '<div class="panel"><h2>RariQ Price Guide</h2>' +
