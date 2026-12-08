@@ -1,1 +1,1 @@
-window.RQ_SPOT={"source":"gold-api.com","asOf":"2026-12-07T12:07:23Z","prices":{"XAU":3758.300049,"XAG":45.402,"XPT":1376.51001,"XPD":960.25}};
+window.RQ_SPOT={"source":"gold-api.com","asOf":"2026-12-08T04:47:28Z","prices":{"XAU":3770.560059,"XAG":45.662998,"XPT":1371.349976,"XPD":948.25}};
