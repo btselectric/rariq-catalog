@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["zr"]={"zr":[29136,1,855211],"zrinski":[215598,776770,427088,2,21099,3],"zrzutu":[571614],"zrywu":[571630],"zrzeszenia":[571702],"zrno":[915306],"zrazok":[1277507]};
+window.RQ_T["zr"]={"zr":[29136,1,856277],"zrinski":[215599,777835,428301,2,21099,3],"zrzutu":[572679],"zrywu":[572695],"zrzeszenia":[572767],"zrno":[916372],"zrazok":[1279786]};

@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["pq"]={"pqi":[895070]};
+window.RQ_T["pq"]={"pqi":[896136]};
