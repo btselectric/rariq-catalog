@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["zs"]={"zsef":[29085,1,5,21,1],"zsuzsanna":[29161,1],"zsony":[29413,1],"zsigmondy":[29441,1],"zslav":[552233,1],"zst":[842353],"zschunke":[957689],"zsibo":[1286239]};
+window.RQ_T["zs"]={"zsef":[29110,1,5,21,1],"zsuzsanna":[29186,1],"zsony":[29438,1],"zsigmondy":[29466,1],"zslav":[575735,1],"zst":[865863],"zschunke":[980949],"zs":[1053792,2924],"zsibo":[1324320]};

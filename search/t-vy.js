@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["vy"]={"vytauta":[174938],"vyskocil":[239719],"vytautas":[574505,59,1],"vydas":[574580],"vynnychenko":[575611],"vyacheslav":[575621],"vyshyvanka":[575751,495],"vyshnya":[575787],"vyshhorod":[575835],"vydubychi":[575937,405],"vyshnevetskyi":[576045],"vy":[841302],"vysokem":[1245447],"vysoke":[1245447],"vydavatelske":[1284347,22]};
+window.RQ_T["vy"]={"vytauta":[174237],"vyskocil":[238629],"vyzantion":[388320],"vytautas":[598007,59,1],"vydas":[598082],"vynnychenko":[599113],"vyacheslav":[599123],"vyshyvanka":[599253,495],"vyshnya":[599289],"vyshhorod":[599337],"vydubychi":[599439,405],"vyshnevetskyi":[599547],"vy":[864812],"vyonne":[1058914],"vysokem":[1283281],"vysoke":[1283281],"vydavatelske":[1322428,22]};
