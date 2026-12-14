@@ -450,9 +450,14 @@
         var isT4 = !!it[14][5];
         if (isT4) hasT4Estimate = true; else hasStdEstimate = true;
         var conf = it[14][2] ? it[14][2].charAt(0).toUpperCase() + it[14][2].slice(1) : '';
-        var head = moneyHeadline(it[14], it[19]);
+        /* Hot-fix Dec 14, 2026: this variable must NOT be named head —
+           head above is the year-link HTML for this row, and var is
+           function-scoped, so reusing the name overwrote the link with
+           the headline object/null, printing "null" (spread estimates)
+           or "[object Object]" (single-figure estimates) in its place. */
+        var hl = moneyHeadline(it[14], it[19]);
         return '<div class="cv-row">' + head + '<span class="cv-vals">' +
-          (head ? (head.grade ? '<span class="cv-g">' + esc(head.grade) + '</span> ' : '') + '<b>' + head.text + '</b> ' : '') +
+          (hl ? (hl.grade ? '<span class="cv-g">' + esc(hl.grade) + '</span> ' : '') + '<b>' + hl.text + '</b> ' : '<span class="cv-conf">Estimate range: ' + money(it[14][0]) + ' – ' + money(it[14][1]) + '.</span> ') +
           '<span class="cv-conf">' + esc(isT4 ? 'RariQ estimate — T4 melt floor' : 'RariQ market estimate') + '</span>' +
           (conf ? ' <span class="cv-conf">' + esc(conf) + '</span>' : '') + '</span></div>';
       }
