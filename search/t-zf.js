@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["zf"]={"zfg":[981355,79833],"zf":[1444461]};
+window.RQ_T["zf"]={"zfg":[979069,77080],"zf":[1446737]};

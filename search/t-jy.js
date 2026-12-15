@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["jy"]={"jydstrup":[268899,48332],"jym":[420428,975,3410],"jydsk":[1248814,71707]};
+window.RQ_T["jy"]={"jydstrup":[255069,45466],"jym":[421822,951,3319],"jydsk":[1250825,71721]};

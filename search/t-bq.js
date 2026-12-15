@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["bq"]={"bquns":[979405],"bq":[1191530,244677],"bqe":[1228530]};
+window.RQ_T["bq"]={"bquns":[977208],"bq":[1193503,244958],"bqe":[1230541]};

@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["jz"]={"jzv":[43623,30016],"jzars":[1027846],"jz":[1077208]};
+window.RQ_T["jz"]={"jzv":[43283,28213],"jzars":[1023721],"jz":[1078893]};

@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["zc"]={"zca":[610662],"zcmi":[982000],"zcfa":[1016422]};
+window.RQ_T["zc"]={"zca":[612070],"zcmi":[979694],"zcfa":[1012760]};

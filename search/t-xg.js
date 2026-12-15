@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["xg"]={"xg":[1410353]};
+window.RQ_T["xg"]={"xg":[1412492]};

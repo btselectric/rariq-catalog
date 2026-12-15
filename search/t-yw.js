@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["yw"]={"ywca":[408130,565173],"ywy":[1091974],"yw":[1446399]};
+window.RQ_T["yw"]={"ywca":[387470,583876],"ywy":[1093094],"yw":[1448669]};

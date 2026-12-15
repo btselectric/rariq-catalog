@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["pz"]={"pzzuto":[279211,122902]};
+window.RQ_T["pz"]={"pzzuto":[264777,116676]};
