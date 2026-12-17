@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["zb"]={"zboralsky":[310497],"zb":[376023,1064929,11,63527],"zborov":[576957,1],"zbrojnego":[597619],"zbrodni":[597683,119],"zbarazh":[600605],"zbawiciel":[612250],"zbroi":[612498],"zbaw":[995624]};
+window.RQ_T["zb"]={"zboralsky":[295146],"zb":[358245,1082603,11,63488],"zborov":[576839,1],"zbrojnego":[597501],"zbrodni":[597565,119],"zbarazh":[600487],"zbawiciel":[612132],"zbroi":[612380],"zbaw":[991857]};

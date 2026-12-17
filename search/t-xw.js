@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["xw"]={"xwa":[928914],"xwarem":[1314146],"xwarrah":[1314153,2,24,6,6,34],"xw":[1448613]};
+window.RQ_T["xw"]={"xwa":[927606],"xwarem":[1314012],"xwarrah":[1314019,2,24,6,6,34],"xw":[1448532]};
