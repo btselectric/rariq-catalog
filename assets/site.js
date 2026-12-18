@@ -277,7 +277,11 @@
      value a string or an array of strings), 22 printer, 23 engraver,
      24 designer, 25 pmgPop summary {t:total graded, p1:population-1
      flag, asOf, src, g:{grade:count}} (PMG Population Report facts),
-     26 typeClass (the source's own class for the piece) */
+     26 typeClass (the source's own class for the piece),
+     27 sales [total, [[price, grade, service, dateISO, venue], ...]]
+     — actual realized sales lines for this issue (Refresh #32):
+     evidence display only, never a value; capped at the 10 most
+     recent by the printer join, total = all recorded sales */
   function issueTitle(s, it) {
     /* Refresh #22: the mint mark rides in the title when the issue
        carries one — issue-page H1/title parity with the search-card
@@ -745,6 +749,28 @@
       'guide, and never invented. This issue has neither yet.</p>' +
       meltFoot + '</div>';
   }
+  /* Actual sales (tuple 27, Refresh #32): realized-sale lines banked
+     in the sales store and joined at print time — price · grade as
+     stated (designation/Details as stated) · grading service · date ·
+     venue. Evidence display only: these lines never set or change
+     the values above. An issue with no recorded sales shows no block. */
+  function fmtSaleDate(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return String(iso || '');
+    var mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][parseInt(p[1], 10) - 1];
+    return (mon || p[1]) + ' ' + parseInt(p[2], 10) + ', ' + p[0];
+  }
+  function salesPanel(it) {
+    var sl = it[27];
+    if (!sl || !sl[1] || !sl[1].length) return '';
+    var lines = sl[1].map(function (l) {
+      return '<div class="sale-line"><b>' + money(l[0]) + '</b><span>' + esc(l[1]) +
+        (l[2] ? ' · ' + esc(l[2]) : '') + ' · ' + esc(fmtSaleDate(l[3])) + ' · ' + esc(l[4]) + '</span></div>';
+    }).join('');
+    var more = sl[0] > sl[1].length ?
+      '<div class="melt-detail">' + sl[0].toLocaleString('en-US') + ' sales recorded</div>' : '';
+    return '<div class="panel"><h2>Actual sales</h2>' + lines + more + '</div>';
+  }
   /* Photo rule: the slot shows THIS issue's own photo from the RariQ
      library (corroborated records only), or an honest empty slot.
      No decorative or generic art ever goes in this slot. */
@@ -869,6 +895,7 @@
         '<div class="panel"><h2>Specifications</h2><table class="spec">' + spec.join('') + '</table></div>' +
         pmgPanel(it) +
         pricePanel(it) +
+        salesPanel(it) +
         '<p class="prov">Catalog data: RariQ · Source: ' + esc(srcName) +
         (it[13] ? ' · Status: ' + esc(it[13]) : '') + '</p>' +
         '<p><a href="' + BASE + 'series.html?k=' + encodeURIComponent(k) + '">← All issues in the ' +

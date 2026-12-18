@@ -201,6 +201,9 @@ table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:0}
 .grade-block{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .grade-title{color:var(--soft);font-weight:600;font-size:14.5px;margin-bottom:8px}
 .grade-row{display:flex;justify-content:space-between;gap:14px;padding:4px 0;border-bottom:1px solid rgba(33,52,79,.55);font-size:14.5px;max-width:430px}
+.sale-line{display:flex;gap:10px;padding:4px 0;border-bottom:1px solid rgba(33,52,79,.55);font-size:14.5px;max-width:560px}
+.sale-line b{color:var(--gold);white-space:nowrap}
+.sale-line span{color:var(--muted)}
 .grade-row span{color:var(--muted)}
 .grade-row b{color:var(--gold)}
 .grade-note{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.5}

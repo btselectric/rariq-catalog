@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["zn"]={"znaku":[597589],"znaczek":[612237,1,38,17,57,2,16,2],"znin":[845531,1],"znaim":[892613],"zname":[1273877],"znaimer":[1285044],"zninie":[1355587],"znik":[1509481,1]};
+window.RQ_T["zn"]={"znaku":[596096],"znaczek":[610740,1,38,17,57,2,16,2],"znin":[844033,1],"znaim":[891115],"zname":[1271462],"znaimer":[1282629],"zninie":[1353170],"znik":[1507034,1]};

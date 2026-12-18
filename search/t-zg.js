@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["zg"]={"zg":[1446619,62632]};
+window.RQ_T["zg"]={"zg":[1444213,62591]};

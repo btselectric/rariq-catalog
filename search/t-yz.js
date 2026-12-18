@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["yz"]={"yz":[742829,132910,10,496549],"yzquier":[1041064],"yzer":[1141546,4500],"yzerpletteijen":[1149076],"yzerenwegs":[1222928],"yzererts":[1255629],"yzerman":[1513662]};
+window.RQ_T["yz"]={"yz":[741331,132910,10,495630],"yzquier":[1035343],"yzer":[1139245,4500],"yzerpletteijen":[1146775],"yzerenwegs":[1220515],"yzererts":[1253216],"yzerman":[1511214]};

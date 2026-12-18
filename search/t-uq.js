@@ -1,2 +1,2 @@
 window.RQ_T=window.RQ_T||{};
-window.RQ_T["uq"]={"uqiyya":[622641,1,4,4,306],"uqaylids":[1506800]};
+window.RQ_T["uq"]={"uqiyya":[621144,1,4,4,306],"uqaylids":[1504352]};
